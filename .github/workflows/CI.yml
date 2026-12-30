@@ -7,9 +7,6 @@ on:
 jobs:
   frontend:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
     steps:
       - name: code checkout
         uses: actions/checkout@v7
@@ -22,13 +19,15 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install npm packages
-        run: npm ci
-
+        run: npm install
+        working-directory: frontend
       - name: Run linter
         run: npm run linter
+        working-directory: frontend
 
       - name: Run test
         run: npm run test
+        working-directory: frontend
  #       - Push
   #backend:
    # steps:
