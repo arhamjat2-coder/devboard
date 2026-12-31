@@ -1,38 +1,35 @@
 name: CI
 
-on: 
-  push: 
+on:
+  push:
     branches: [master]
+
 jobs:
-  frontend:
-    runs-on: ubuntu-latest
-    steps:
-      - name: codelinter
-        uses: actions/checkout@v7
+    frontend:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
 
-      - name: setup node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: '24'
-          cache-dependency-path: 'frontend/package-lock.json'
+            - name: Install Node.js
+              uses: actions/setup-node@v7
+              with:
+                node-version: '24'
+                cache: 'npm'
+                cache-dependency-path: frontend/package-lock.json
 
-      - name: Install and Run ESLint to check errors
-        run: |
-          npm install --no-save eslint @eslint/js
-          npx eslint --no-config-lookup --global require,process,__dirname,Buffer,fetch,console --rule 'no-unused-vars: warn' --rule 'no-undef: error' .
+            - name: Install dependencies
+              run: npm install
+              working-directory: frontend
 
-      - name: Run test
-        run: npm run test
-        working-directory: frontend 
- #       - Push
-  #backend:
-   # steps:git add package-lock.json
-git commit -m "Add package-lock.json"
-git push
+            - name: Run tests
+              run: npm test 
+              working-directory: frontend
 
-    #    - Lint
-     #   - build
-      #  - test
-       # - push
+            - name: run linter
+              run: npm run lint
+              working-directory: frontend
 
-
+            - name: run tests
+              run: npm run test
+              working-directory: frontend
