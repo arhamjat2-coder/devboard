@@ -21,7 +21,7 @@ jobs:
             - name: Install dependencies
               run: npm install
               working-directory: frontend
-              
+
             - name: run linter
               run: npm run lint
               working-directory: frontend
@@ -29,3 +29,15 @@ jobs:
             - name: run tests
               run: npm run test
               working-directory: frontend
+
+            - name: docker setup [login]
+              uses: docker/login-action@v4
+              with:
+                username: ${{vars.DOCKERHUB_USERNAME}}
+                password: ${{secrets.DOCKERHUB_TOKEN}}
+
+            - name: docker build and push
+              uses: docker/build-push-action@v7
+              with:
+                push: true
+                tags: ${{vars.DOCKERHUB_USERNAME}}/dev-board-fe-main:latest
