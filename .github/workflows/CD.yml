@@ -9,22 +9,22 @@ on:
 
 
 jobs:
-    deploy:
+  deploy:
     runs-on: self-hosted
     steps:
-        - name: Checkout code
-          uses: actions/checkout@v7
+      - name: Checkout code
+        uses: actions/checkout@v7
 
-        - name: COPY EXAM ENV TO MAIN ENV
-          run: cp .env.example .env
+      - name: COPY EXAM ENV TO MAIN ENV
+        run: cp .env.example .env
 
-        - name: Docker setup [login]
-          uses: docker/login-action@v4
-          with:
-            username: ${{vars.DOCKERHUB_USERNAME}}
-            password: ${{secrets.DOCKERHUB_TOKEN}}
-             
-        - name: Docker setup [pull images]
-          run: |
-            docker compose pull
-            docker compose up -d
+      - name: Docker setup [login]
+        uses: docker/login-action@v4
+        with:
+          username: ${{vars.DOCKERHUB_USERNAME}}
+          password: ${{secrets.DOCKERHUB_TOKEN}}
+
+      - name: Docker setup [pull images]
+        run: |
+          docker compose pull
+          docker compose up -d
