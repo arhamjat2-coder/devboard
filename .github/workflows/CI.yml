@@ -82,4 +82,4 @@ jobs:
     deploy:
         needs: [frontend, backend]
         uses: ./.github/workflows/CD.yml
-        screts: inherit
+        secrets: inherit
