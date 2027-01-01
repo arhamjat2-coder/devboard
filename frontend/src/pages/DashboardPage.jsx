@@ -35,7 +35,7 @@ export function DashboardPage() {
           </div>
           <h1 className="text-[30px] font-semibold leading-none tracking-[-0.6px]">Good to see you, Shubham.</h1>
           <p className="text-[14px] text-ink-600 dark:text-ink-400 mt-2">
-            HELLO DOSTO
+            HELLO DOSTO WELCOME TO DEVBOARD, YOUR ULTIMATE TASK MANAGEMENT TOOL. HERE YOU CAN EASILY TRACK AND MANAGE YOUR PROJECTS AND TASKS, STAYING ORGANIZED AND PRODUCTIVE. LET'S GET STARTED!
           </p>
         </div>
         {firstId && (
