@@ -79,3 +79,7 @@ jobs:
               with:
                 username: ${{vars.DOCKERHUB_USERNAME}}
                 password: ${{secrets.DOCKERHUB_TOKEN}}
+    deploy:
+        needs: [frontend, backend]
+        uses: ./.github/workflows/CD.yml
+        screts: inherit
